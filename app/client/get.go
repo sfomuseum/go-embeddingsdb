@@ -2,7 +2,7 @@ package client
 
 import (
 	"context"
-	"encoding/json"
+	"encoding/json/v2"
 	"fmt"
 	"log"
 	"log/slog"
@@ -92,6 +92,5 @@ func GetRecord(ctx context.Context, args []string) {
 		log.Fatalf("Failed to get record, %v", err)
 	}
 
-	enc := json.NewEncoder(os.Stdout)
-	enc.Encode(rsp)
+	json.MarshalWrite(os.Stdout, rsp)
 }

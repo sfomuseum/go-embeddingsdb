@@ -1,7 +1,7 @@
 package api
 
 import (
-	"encoding/json"
+	"encoding/json/v2"
 	"net/http"
 
 	"github.com/aaronland/go-http/v5/sanitize"
@@ -45,8 +45,7 @@ func ProvidersHandler(opts *ProvidersHandlerOptions) (http.Handler, error) {
 
 		rsp.Header().Set("Content-type", "application/json")
 
-		enc := json.NewEncoder(rsp)
-		err = enc.Encode(providers)
+		err = json.MarshalWrite(rsp, providers)
 
 		if err != nil {
 			logger.Error("Failed to encode providers", "error", err)

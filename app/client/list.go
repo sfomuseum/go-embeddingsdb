@@ -2,7 +2,7 @@ package client
 
 import (
 	"context"
-	"encoding/json"
+	"encoding/json/v2"
 	"fmt"
 	"log"
 	"log/slog"
@@ -51,8 +51,6 @@ func ListRecords(ctx context.Context, args []string) {
 		log.Fatalf("Failed to create new embeddings client, %v", err)
 	}
 
-	enc := json.NewEncoder(os.Stdout)
-
 	list_opts := client.DefaultListRecordsOptions()
 	list_opts.PerPage = per_page
 	list_opts.StartPage = start_page
@@ -64,7 +62,7 @@ func ListRecords(ctx context.Context, args []string) {
 			log.Fatalf("List records iterator yielded an error, %v", err)
 		}
 
-		err := enc.Encode(r)
+		err := json.MarshalWrite(os.Stdout, r)
 
 		if err != nil {
 			log.Fatalf("Faied to encode record, %v", err)

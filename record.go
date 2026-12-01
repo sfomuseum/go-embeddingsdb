@@ -2,7 +2,7 @@ package embeddingsdb
 
 import (
 	"crypto/sha256"
-	"encoding/json"
+	"encoding/json/v2"
 	"fmt"
 
 	"github.com/sfomuseum/go-embeddingsdb/oembeddings"

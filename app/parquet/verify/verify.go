@@ -3,7 +3,7 @@ package verify
 import (
 	"context"
 	"database/sql"
-	"encoding/json"
+	"encoding/json/v2"
 	"flag"
 	"fmt"
 	"log/slog"

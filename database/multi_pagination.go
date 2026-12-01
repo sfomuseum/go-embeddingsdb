@@ -2,7 +2,7 @@ package database
 
 import (
 	"encoding/base64"
-	"encoding/json"
+	"encoding/json/v2"
 	"log/slog"
 
 	"github.com/aaronland/go-pagination"

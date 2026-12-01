@@ -1,7 +1,7 @@
 package api
 
 import (
-	"encoding/json"
+	"encoding/json/v2"
 	"net/http"
 
 	"github.com/aaronland/go-http/v5/slog"
@@ -29,8 +29,7 @@ func SimilarHandler(opts *SimilarHandlerOptions) (http.Handler, error) {
 
 		rsp.Header().Set("Content-type", "application/json")
 
-		enc := json.NewEncoder(rsp)
-		err = enc.Encode(similar)
+		err = json.MarshalWrite(rsp, similar)
 
 		if err != nil {
 			logger.Error("Failed to encode results", "error", err)

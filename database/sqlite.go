@@ -4,7 +4,7 @@ import (
 	"context"
 	"database/sql"
 	"embed"
-	"encoding/json"
+	"encoding/json/v2"
 	"fmt"
 	"iter"
 	"log/slog"

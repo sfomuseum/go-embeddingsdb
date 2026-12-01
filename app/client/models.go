@@ -2,7 +2,7 @@ package client
 
 import (
 	"context"
-	"encoding/json"
+	"encoding/json/v2"
 	"fmt"
 	"log"
 	"log/slog"
@@ -72,6 +72,5 @@ func Models(ctx context.Context, args []string) {
 		log.Fatalf("Failed to get models, %v", err)
 	}
 
-	enc := json.NewEncoder(os.Stdout)
-	enc.Encode(models)
+	json.MarshalWrite(os.Stdout, models)
 }

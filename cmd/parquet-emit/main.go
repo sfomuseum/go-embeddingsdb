@@ -2,7 +2,7 @@ package main
 
 import (
 	"context"
-	"encoding/json"
+	"encoding/json/v2"
 	"fmt"
 	"io"
 	"log"
@@ -48,8 +48,6 @@ func main() {
 
 	// Add more writer options here...
 
-	enc := json.NewEncoder(wr)
-
 	for rec, err := range parquet.Iterate[embeddingsdb.Record](ctx, uris...) {
 
 		if err != nil {
@@ -70,7 +68,7 @@ func main() {
 			}
 		}
 
-		err = enc.Encode(rec)
+		err = json.MarshalWrite(wr, rec)
 
 		if err != nil {
 			log.Fatalf("Failed to marshal record, %v", err)

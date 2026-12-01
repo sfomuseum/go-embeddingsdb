@@ -2,7 +2,7 @@ package api
 
 import (
 	"bytes"
-	"encoding/json"
+	"encoding/json/v2"
 	"image"
 	"io"
 	"net/http"
@@ -259,8 +259,7 @@ func SearchHandler(opts *SearchHandlerOptions) (http.Handler, error) {
 
 		rsp.Header().Set("Content-type", "application/json")
 
-		enc := json.NewEncoder(rsp)
-		err = enc.Encode(similar)
+		err = json.MarshalWrite(rsp, similar)
 
 		if err != nil {
 			logger.Error("Failed to encode similar records", "error", err)
