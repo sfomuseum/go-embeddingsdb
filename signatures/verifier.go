@@ -2,12 +2,8 @@ package signatures
 
 import (
 	"context"
-	"fmt"
-	"net/url"
-	"sort"
-	"strings"
 
-	"github.com/aaronland/go-roster"
+	"github.com/aaronland/go-roster/v2"
 )
 
 // Verifier defines the interface for validating digital signatures against
@@ -17,82 +13,33 @@ type Verifier interface {
 	Verify(context.Context, []byte, []byte) (bool, error)
 }
 
-// VerifierInitializationFunc is a function defined by individual verifier package and used to create
-// an instance of that verifier
-type VerifierInitializationFunc func(ctx context.Context, uri string) (Verifier, error)
+// verifier_registry maps URI schemes to Verifier initialization functions.
+var verifier_registry = roster.NewRegistry[Verifier]()
 
-var verifier_roster roster.Roster
+// VerifierInitializationFunc is a function used to create a Verifier from a URI.
+type VerifierInitializationFunc = roster.Factory[Verifier]
 
-// RegisterVerifier registers 'scheme' as a key pointing to 'init_func' in an internal lookup table
-// used to create new `Verifier` instances by the `NewVerifier` method.
-func RegisterVerifier(ctx context.Context, scheme string, init_func VerifierInitializationFunc) error {
+// MustRegisterVerifier is like RegisterVerifier but panics if registration fails.
+func MustRegisterVerifier(ctx context.Context, scheme string, fn VerifierInitializationFunc) {
 
-	err := ensureVerifierRoster()
+	err := RegisterVerifier(ctx, scheme, fn)
 
 	if err != nil {
-		return err
+		panic(err)
 	}
-
-	return verifier_roster.Register(ctx, scheme, init_func)
 }
 
-func ensureVerifierRoster() error {
-
-	if verifier_roster == nil {
-
-		r, err := roster.NewDefaultRoster()
-
-		if err != nil {
-			return err
-		}
-
-		verifier_roster = r
-	}
-
-	return nil
+// RegisterVerifier registers 'fn' as the function used to create Verifier instances for 'scheme'.
+func RegisterVerifier(ctx context.Context, scheme string, fn VerifierInitializationFunc) error {
+	return verifier_registry.Register(ctx, scheme, fn)
 }
 
-// NewVerifier returns a new `Verifier` instance configured by 'uri'. The value of 'uri' is parsed
-// as a `url.URL` and its scheme is used as the key for a corresponding `VerifierInitializationFunc`
-// function used to instantiate the new `Verifier`. It is assumed that the scheme (and initialization
-// function) have been registered by the `RegisterVerifier` method.
+// NewVerifier returns a new Verifier for 'uri', using the initialization function registered for its scheme.
 func NewVerifier(ctx context.Context, uri string) (Verifier, error) {
-
-	u, err := url.Parse(uri)
-
-	if err != nil {
-		return nil, err
-	}
-
-	scheme := u.Scheme
-
-	i, err := verifier_roster.Driver(ctx, scheme)
-
-	if err != nil {
-		return nil, err
-	}
-
-	init_func := i.(VerifierInitializationFunc)
-	return init_func(ctx, uri)
+	return verifier_registry.New(ctx, uri)
 }
 
-// Schemes returns the list of schemes that have been registered.
+// VerifierSchemes returns the list of registered verifier schemes.
 func VerifierSchemes() []string {
-
-	ctx := context.Background()
-	schemes := []string{}
-
-	err := ensureVerifierRoster()
-
-	if err != nil {
-		return schemes
-	}
-
-	for _, dr := range verifier_roster.Drivers(ctx) {
-		scheme := fmt.Sprintf("%s://", strings.ToLower(dr))
-		schemes = append(schemes, scheme)
-	}
-
-	sort.Strings(schemes)
-	return schemes
+	return verifier_registry.Schemes(context.Background())
 }

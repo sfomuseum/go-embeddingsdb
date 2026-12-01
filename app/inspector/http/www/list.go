@@ -10,8 +10,8 @@ import (
 
 	// goslog "log/slog"
 
-	"github.com/aaronland/go-http/v4/sanitize"
-	"github.com/aaronland/go-http/v4/slog"
+	"github.com/aaronland/go-http/v5/sanitize"
+	"github.com/aaronland/go-http/v5/slog"
 	"github.com/aaronland/go-pagination"
 	"github.com/aaronland/go-pagination/countable"
 	"github.com/aaronland/go-pagination/cursor"

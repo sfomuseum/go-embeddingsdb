@@ -4,7 +4,7 @@ import (
 	"fmt"
 	net_http "net/http"
 
-	"github.com/aaronland/go-http/v4/sanitize"
+	"github.com/aaronland/go-http/v5/sanitize"
 	"github.com/sfomuseum/go-embeddingsdb"
 	"github.com/sfomuseum/go-embeddingsdb/client"
 	"github.com/sfomuseum/go-embeddingsdb/options"

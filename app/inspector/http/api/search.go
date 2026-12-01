@@ -13,8 +13,8 @@ import (
 	_ "image/jpeg"
 	_ "image/png"
 
-	"github.com/aaronland/go-http/v4/sanitize"
-	"github.com/aaronland/go-http/v4/slog"
+	"github.com/aaronland/go-http/v5/sanitize"
+	"github.com/aaronland/go-http/v5/slog"
 	"github.com/sfomuseum/go-embeddings"
 	"github.com/sfomuseum/go-embeddingsdb"
 	"github.com/sfomuseum/go-embeddingsdb/client"

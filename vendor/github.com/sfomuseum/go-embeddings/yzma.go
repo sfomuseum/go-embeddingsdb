@@ -19,7 +19,7 @@ import (
 	"github.com/hybridgroup/yzma/pkg/mtmd"
 )
 
-const YZMA_LLAMACPP_VERSION string = "v1.0.0"
+const YZMA_LLAMACPP_VERSION string = "v1.1.0"
 
 // YzmaEmbedder implements the `Embedder` interface using the `hybridgroup/yzma` package to derive embeddings.
 type YzmaEmbedder[T Float] struct {
@@ -143,7 +143,7 @@ func init() {
 //     (`lib_path`) is used.
 //   - **llama-max-pixels** - The maximum number of pixels in an image to be embedded before it is automatically resized. Default is 400, 000.
 //   - **llama-verbose**  - Enable verbose llama.cpp logging.
-//   - **slots**         - Maximum number of concurrent llama contexts per model. Default is 4.
+//   - **slots**         - Maximum number of concurrent llama contexts per model. Default is 5.
 func NewYzmaEmbedder[T Float](ctx context.Context, uri string) (Embedder[T], error) {
 
 	u, err := url.Parse(uri)
@@ -267,7 +267,7 @@ func NewYzmaEmbedder[T Float](ctx context.Context, uri string) (Embedder[T], err
 	pooling := "mean"
 	max_pixels := 400000
 	llama_verbose := false
-	max_slots := 4
+	max_slots := 5
 
 	if q.Has("llama-verbose") {
 
@@ -416,6 +416,14 @@ func (e *YzmaEmbedder[T]) TextEmbeddings(ctx context.Context, req *EmbeddingsReq
 	vocab := llama.ModelGetVocab(model)
 
 	tokens := llama.Tokenize(vocab, body, true, true)
+
+	// llama.cpp aborts the whole process (GGML_ASSERT) if a batch exceeds n_batch so check first.
+
+	max_tokens := int(llama.NBatch(emb_ctx))
+	
+	if  max_tokens > 0 && len(tokens) > max_tokens {
+		return nil, fmt.Errorf("Input is too long, %d tokens exceeds the batch size of %d (llama.cpp caps this at the context size, see ?batch-size and ?context-size parameters)", len(tokens), max_tokens)
+	}
 
 	batch := llama.BatchGetOne(tokens)
 
@@ -671,6 +679,7 @@ func (e *YzmaEmbedder[T]) acquireSlot(ctx context.Context, req *EmbeddingsReques
 		model_ctx := llama.ContextDefaultParams()
 		model_ctx.NCtx = uint32(e.context_sz)
 		model_ctx.NBatch = uint32(e.batch_sz)
+		model_ctx.NUbatch = uint32(e.batch_sz)
 		model_ctx.PoolingType = e.pooling_type
 		model_ctx.Embeddings = 1
 

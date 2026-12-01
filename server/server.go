@@ -2,101 +2,42 @@ package server
 
 import (
 	"context"
-	"fmt"
-	"net/url"
-	"sort"
-	"strings"
 
-	"github.com/aaronland/go-roster"
+	"github.com/aaronland/go-roster/v2"
 )
 
-// Server defines an interface for a network-based interface for interacting with an embeddings database.
+// Server defines an interface for a network-based interface for interacting with an embeddings server.
 type Server interface {
 	// ListenAndServe starts a new server and listens for requests.
 	ListenAndServe(context.Context) error
 }
 
-var server_roster roster.Roster
+var registry = roster.NewRegistry[Server]()
 
-// ServerInitializationFunc is a function defined by individual server package and used to create
-// an instance of that server
-type ServerInitializationFunc func(ctx context.Context, uri string) (Server, error)
+// ServerInitializationFunc is a function used to create a Server from a URI.
+type ServerInitializationFunc = roster.Factory[Server]
 
-// RegisterServer registers 'scheme' as a key pointing to 'init_func' in an internal lookup table
-// used to create new `Server` instances by the `NewServer` method.
-func RegisterServer(ctx context.Context, scheme string, init_func ServerInitializationFunc) error {
+// MustRegisterServer is like RegisterServer but panics if registration fails.
+func MustRegisterServer(ctx context.Context, scheme string, fn ServerInitializationFunc) {
 
-	err := ensureServerRoster()
+	err := RegisterServer(ctx, scheme, fn)
 
 	if err != nil {
-		return err
+		panic(err)
 	}
-
-	return server_roster.Register(ctx, scheme, init_func)
 }
 
-func ensureServerRoster() error {
-
-	if server_roster == nil {
-
-		r, err := roster.NewDefaultRoster()
-
-		if err != nil {
-			return err
-		}
-
-		server_roster = r
-	}
-
-	return nil
+// RegisterServer registers 'fn' as the function used to create Server instances for 'scheme'.
+func RegisterServer(ctx context.Context, scheme string, fn ServerInitializationFunc) error {
+	return registry.Register(ctx, scheme, fn)
 }
 
-// NewServer returns a new `Server` instance configured by 'uri'. The value of 'uri' is parsed
-// as a `url.URL` and its scheme is used as the key for a corresponding `ServerInitializationFunc`
-// function used to instantiate the new `Server`. It is assumed that the scheme (and initialization
-// function) have been registered by the `RegisterServer` method.
+// NewServer returns a new Server for 'uri', using the initialization function registered for its scheme.
 func NewServer(ctx context.Context, uri string) (Server, error) {
-
-	u, err := url.Parse(uri)
-
-	if err != nil {
-		return nil, err
-	}
-
-	scheme := u.Scheme
-
-	i, err := server_roster.Driver(ctx, scheme)
-
-	if err != nil {
-		return nil, err
-	}
-
-	if i == nil {
-		return nil, fmt.Errorf("Unregistered server")
-	}
-
-	init_func := i.(ServerInitializationFunc)
-
-	return init_func(ctx, uri)
+	return registry.New(ctx, uri)
 }
 
-// Schemes returns the list of schemes that have been registered.
+// Schemes returns the list of registered server schemes.
 func Schemes() []string {
-
-	ctx := context.Background()
-	schemes := []string{}
-
-	err := ensureServerRoster()
-
-	if err != nil {
-		return schemes
-	}
-
-	for _, dr := range server_roster.Drivers(ctx) {
-		scheme := fmt.Sprintf("%s://", strings.ToLower(dr))
-		schemes = append(schemes, scheme)
-	}
-
-	sort.Strings(schemes)
-	return schemes
+	return registry.Schemes(context.Background())
 }

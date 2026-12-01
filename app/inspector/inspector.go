@@ -10,8 +10,8 @@ import (
 	"os/signal"
 	"syscall"
 
-	"github.com/aaronland/go-http/v4/response"
-	"github.com/aaronland/go-http/v4/server"
+	"github.com/aaronland/go-http/v5/response"
+	"github.com/aaronland/go-http/v5/server"
 	"github.com/sfomuseum/go-embeddings"
 	inspector_http "github.com/sfomuseum/go-embeddingsdb/app/inspector/http"
 	"github.com/sfomuseum/go-embeddingsdb/app/inspector/http/api"
