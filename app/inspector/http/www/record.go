@@ -78,7 +78,13 @@ func RecordHandler(opts *RecordHandlerOptions) (http.Handler, error) {
 			return
 		}
 
-		model, _ := sanitize.GetString(req, "model")
+		model, err := sanitize.GetString(req, "model")
+
+		if err != nil {
+			logger.Error("Failed to derive model", "error", err)
+			http.Error(rsp, "Internal server error", http.StatusInternalServerError)
+			return
+		}
 
 		if !slices.Contains(models, model) {
 			logger.Error("Unsupported model parameter", "model", model, "models", models)
@@ -109,7 +115,7 @@ func RecordHandler(opts *RecordHandlerOptions) (http.Handler, error) {
 		if similar_provider != "" {
 
 			if !slices.Contains(providers, similar_provider) {
-				logger.Error("Unsupported similar-provider parameter", "provider", similar_provider, "error", err)
+				logger.Error("Unsupported similar-provider parameter", "provider", similar_provider)
 				http.Error(rsp, "Bad request", http.StatusBadRequest)
 				return
 			}
@@ -137,7 +143,7 @@ func RecordHandler(opts *RecordHandlerOptions) (http.Handler, error) {
 				return
 			}
 
-			max_dist := float32(max64)
+			max_dist = float32(max64)
 
 			custom_opts = append(custom_opts, options.NewMaxDistanceOption(max_dist))
 		}

@@ -174,6 +174,8 @@ func RunWithFlagSet(ctx context.Context, fs *flag.FlagSet) error {
 			return fmt.Errorf("Failed to create new embeddings client, %w", err)
 		}
 
+		defer emb_cl.Close()
+
 		search_opts := &www.SearchHandlerOptions{
 			Client:       cl,
 			Templates:    t,

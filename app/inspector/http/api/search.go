@@ -157,7 +157,7 @@ func SearchHandler(opts *SearchHandlerOptions) (http.Handler, error) {
 
 			if err != nil {
 				logger.Error("Failed to parse upload as image", "error", err)
-				http.Error(rsp, "Internal server error", http.StatusInternalServerError)
+				http.Error(rsp, "Internal server error", http.StatusUnsupportedMediaType)
 				return
 			}
 
@@ -184,7 +184,7 @@ func SearchHandler(opts *SearchHandlerOptions) (http.Handler, error) {
 			similar_embeddings = emb_rsp.Embeddings()
 
 		default:
-			logger.Error("Unsupported search by type", "error", err)
+			logger.Error("Unsupported search by type")
 			http.Error(rsp, "Bad request", http.StatusBadRequest)
 			return
 
