@@ -24,6 +24,8 @@ var verbose bool
 
 // var database_uris multi.MultiString
 
+// DefaultFlagSet returns the flag.FlagSet, with its flags bound to package-level variables,
+// used to configure the inspector application.
 func DefaultFlagSet() *flag.FlagSet {
 
 	fs := flagset.NewFlagSet("inspect")

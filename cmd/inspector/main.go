@@ -1,3 +1,4 @@
+// Command inspector is a minimalist web-interface for inspecting documents stored in an embeddingsdb-server instance.
 package main
 
 import (

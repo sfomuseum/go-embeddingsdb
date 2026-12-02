@@ -1,3 +1,4 @@
+// Command parquet-emit emits embeddingsdb records in a Parquet file as JSON-encoded data.
 package main
 
 import (

@@ -31,6 +31,7 @@ import (
 // the record key, provider, model, depiction id and dimension count.
 const DynamoDBTableName string = "s3vectors"
 
+// DynamoDBTableNameMetadata is the default name of the table used to store the provider and model metadata.
 const DynamoDBTableNameMetadata string = "s3vectors_metadata"
 
 // DynamoDBRecord represents a minimal record stored in DynamoDB.
@@ -278,8 +279,8 @@ func (cl *DynamoDBClient) queryRecords(ctx context.Context, query_opts *dynamodb
 	return records, pg_rsp, nil
 }
 
-//
-
+// AddModelProviderMetadata records the relationship between 'provider' and 'model' in the metadata table and adds each to the
+// unique summary lists of models and providers. It succeeds without changes if the relationship already exists.
 func (cl *DynamoDBClient) AddModelProviderMetadata(ctx context.Context, model string, provider string) error {
 
 	model_key := "MODEL#" + model
@@ -340,6 +341,8 @@ func (cl *DynamoDBClient) AddModelProviderMetadata(ctx context.Context, model st
 	return nil
 }
 
+// GetUniqueMetadataProperty returns the unique values of the summary list for 'prop' (for example "MODELS" or "PROVIDERS")
+// in the metadata table, with the "MODEL#" or "PROVIDER#" prefix removed.
 func (cl *DynamoDBClient) GetUniqueMetadataProperty(ctx context.Context, prop string, opts ...options.Option) ([]string, error) {
 
 	pk := "SUMMARY#" + strings.ToUpper(prop)
@@ -373,6 +376,7 @@ func (cl *DynamoDBClient) GetUniqueMetadataProperty(ctx context.Context, prop st
 	return results, nil
 }
 
+// GetModelsForProvider returns the models that have been recorded for 'provider' in the metadata table.
 func (cl *DynamoDBClient) GetModelsForProvider(ctx context.Context, provider string) ([]string, error) {
 
 	out, err := cl.client.Query(ctx, &dynamodb.QueryInput{
@@ -391,6 +395,7 @@ func (cl *DynamoDBClient) GetModelsForProvider(ctx context.Context, provider str
 	return parseSKs(out.Items), nil
 }
 
+// GetProvidersForModel returns the providers that have been recorded for 'model' in the metadata table, using the GSI1 index.
 func (cl *DynamoDBClient) GetProvidersForModel(ctx context.Context, model string) ([]string, error) {
 
 	out, err := cl.client.Query(ctx, &dynamodb.QueryInput{

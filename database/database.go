@@ -1,3 +1,6 @@
+// Package database defines the Database interface for storing and querying vector embeddings of
+// [embeddingsdb.Record] records, a registry for database implementations and the implementations themselves
+// (in-memory, SQLite, DuckDB, S3 Vectors, null and multi-database).
 package database
 
 import (

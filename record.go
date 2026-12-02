@@ -2,6 +2,7 @@ package embeddingsdb
 
 import (
 	"crypto/sha256"
+	"encoding/json/jsontext"
 	"encoding/json/v2"
 	"fmt"
 
@@ -27,14 +28,31 @@ type Record struct {
 	Attributes map[string]string `json:"attributes" parquet:"attributes"`
 }
 
+// Key returns the string "{PROVIDER}-{DEPICTION_ID}-{MODEL}" identifying 'r'.
 func (r *Record) Key() string {
 	return fmt.Sprintf("%s-%s-%s", r.Provider, r.DepictionId, r.Model)
 }
 
-// Return the hex-encoded SHA256 hash of 'r'.
+// MarshalCanonical returns the stable JSON encoding of 'r' used for hashing and signing.
+// Map keys are sorted and the options reproduce the bytes produced by encoding/json (v1),
+// which existing record signatures were derived from: nil slices and maps are encoded
+// as null, and <, >, &, U+2028 and U+2029 are escaped.
+func (r *Record) MarshalCanonical() ([]byte, error) {
+
+	return json.Marshal(r,
+		json.Deterministic(true),
+		json.FormatNilSliceAsNull(true),
+		json.FormatNilMapAsNull(true),
+		jsontext.EscapeForHTML(true),
+		jsontext.EscapeForJS(true),
+		jsontext.AllowInvalidUTF8(true),
+	)
+}
+
+// Hash returns the hex-encoded SHA256 hash of the canonical JSON encoding of 'r' (see [Record.MarshalCanonical]).
 func (r *Record) Hash() (string, error) {
 
-	enc_r, err := json.Marshal(r)
+	enc_r, err := r.MarshalCanonical()
 
 	if err != nil {
 		return "", err
@@ -44,7 +62,8 @@ func (r *Record) Hash() (string, error) {
 	return fmt.Sprintf("%x", sum), nil
 }
 
-// Generate a new [Signature] instance for 'r' derived from 'record_sig'.
+// Signature returns a new [Signature] instance for 'r' containing the hash of 'r' and 'record_sig' as its
+// record signature. It returns an error if 'record_sig' is empty.
 func (r *Record) Signature(record_sig []byte) (*Signature, error) {
 
 	if record_sig == nil {
@@ -74,12 +93,12 @@ func (r *Record) Signature(record_sig []byte) (*Signature, error) {
 	return sig, nil
 }
 
-// Derive an [oembeddings.OEmbeddings] instance from the attributes in 'r'.
+// OEmbeddings derives an [oembeddings.OEmbeddings] instance from the attributes in 'r'.
 func (r *Record) OEmbeddings() (*oembeddings.OEmbeddings, error) {
 	return oembeddings.FromAttributes(r.Attributes)
 }
 
-// Derive an [oembeddings.OEmbeddings] instance from the attributes in 'r'. Return nil if this is not possible.
+// OEmbeddingsOrNil derives an [oembeddings.OEmbeddings] instance from the attributes in 'r'. It returns nil if this is not possible.
 func (r *Record) OEmbeddingsOrNil() *oembeddings.OEmbeddings {
 	oe, _ := oembeddings.FromAttributes(r.Attributes)
 	return oe

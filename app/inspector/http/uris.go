@@ -1,3 +1,4 @@
+// Package http provides helpers shared by the inspector application's HTTP handlers.
 package http
 
 import (
@@ -5,6 +6,8 @@ import (
 	"strings"
 )
 
+// URIs defines the URL paths used by the inspector application's handlers and templates.
+// Fields suffixed "WithVars" contain {provider} and {depiction_id} wildcards for use with http.ServeMux.
 type URIs struct {
 	CSS                   string
 	JavaScript            string
@@ -19,6 +22,8 @@ type URIs struct {
 	APIProviders          string
 }
 
+// DefaultURIs returns a URIs instance with the default paths, each prepended with prefix (if not empty).
+// The prefix is normalized to have a single leading slash and no trailing slash.
 func DefaultURIs(prefix string) (*URIs, error) {
 
 	u := &URIs{

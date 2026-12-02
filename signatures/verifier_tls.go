@@ -14,6 +14,7 @@ import (
 	"github.com/sfomuseum/go-embeddingsdb/signatures/tls"
 )
 
+// TLSVerifier implements the [Verifier] interface using the public key of a TLS (X.509) certificate.
 type TLSVerifier struct {
 	Verifier
 	cert *x509.Certificate
@@ -28,6 +29,11 @@ func init() {
 	}
 }
 
+// NewTLSVerifier creates a new [TLSVerifier] derived from 'uri' which is expected to take the form of:
+//
+//	tls://?certificate-uri={CERTIFICATE_URI}
+//
+// The certificate URI is resolved using [tls.LoadCertFromURI].
 func NewTLSVerifier(ctx context.Context, uri string) (Verifier, error) {
 
 	u, err := url.Parse(uri)
@@ -49,6 +55,7 @@ func NewTLSVerifier(ctx context.Context, uri string) (Verifier, error) {
 	return NewTLSVerifierWithCertificate(ctx, cert)
 }
 
+// NewTLSVerifierWithCertificate creates a new [TLSVerifier] using a pre-loaded x509.Certificate.
 func NewTLSVerifierWithCertificate(ctx context.Context, cert *x509.Certificate) (Verifier, error) {
 
 	v := &TLSVerifier{
@@ -58,6 +65,8 @@ func NewTLSVerifierWithCertificate(ctx context.Context, cert *x509.Certificate) 
 	return v, nil
 }
 
+// Verify decodes 'sig' using [tls.DecodeSignature] and checks it against 'data' using the certificate's public key
+// (RSA, ECDSA or Ed25519). It returns true if the signature is valid, otherwise false and an error.
 func (v *TLSVerifier) Verify(ctx context.Context, data []byte, sig []byte) (bool, error) {
 
 	sig, err := tls.DecodeSignature(sig)

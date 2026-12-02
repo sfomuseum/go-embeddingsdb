@@ -14,6 +14,7 @@ import (
 	"github.com/sfomuseum/go-embeddingsdb/options"
 )
 
+// RecordHandlerOptions defines configuration options for RecordHandler.
 type RecordHandlerOptions struct {
 	Client       client.Client
 	Templates    *template.Template
@@ -22,6 +23,7 @@ type RecordHandlerOptions struct {
 	URIs         *inspector_http.URIs
 }
 
+// RecordHandlerVars defines the variables passed to the "record" template.
 type RecordHandlerVars struct {
 	Record          *embeddingsdb.Record
 	Similar         []*embeddingsdb.SimilarRecord
@@ -33,6 +35,9 @@ type RecordHandlerVars struct {
 	URIs            *inspector_http.URIs
 }
 
+// RecordHandler returns an http.Handler that renders the "record" template for the record identified
+// by the request, along with records similar to it. The "similar-provider", "custom-max-distance" and
+// "max-distance" query parameters refine the similar records query. It returns an error if the template is missing.
 func RecordHandler(opts *RecordHandlerOptions) (http.Handler, error) {
 
 	t := opts.Templates.Lookup("record")

@@ -29,7 +29,8 @@ type MultiDatabaseCursorState struct {
 	Direction     MultiDatabaseDirection `json:"dir"` // Keeps track of which way we are shifting
 }
 
-// String serializes the MultiDatabaseCursorState into a URL-safe Base64 encoded string.
+// String serializes the MultiDatabaseCursorState as JSON and returns it encoded using standard (not URL-safe) padded Base64.
+// If serialization fails an empty string is returned.
 func (c MultiDatabaseCursorState) String() string {
 
 	b, err := json.Marshal(c)
@@ -42,7 +43,7 @@ func (c MultiDatabaseCursorState) String() string {
 	return base64.StdEncoding.EncodeToString(b)
 }
 
-// ParseCursorState decodes a Base64 string back into a MultiDatabaseCursorState.
+// ParseCursorState decodes a standard Base64 encoded JSON string, as produced by [MultiDatabaseCursorState.String], back into a MultiDatabaseCursorState.
 func ParseCursorState(s string) (MultiDatabaseCursorState, error) {
 
 	var state MultiDatabaseCursorState

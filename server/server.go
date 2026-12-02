@@ -1,3 +1,4 @@
+// Package server provides a registry of, and interface for, network servers that expose an embeddings database.
 package server
 
 import (

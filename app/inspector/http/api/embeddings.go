@@ -9,10 +9,13 @@ import (
 	"github.com/sfomuseum/go-embeddingsdb/client"
 )
 
+// EmbeddingsHandlerOptions defines configuration options for EmbeddingsHandler.
 type EmbeddingsHandlerOptions struct {
 	Client client.Client
 }
 
+// EmbeddingsHandler returns an http.Handler that writes the JSON-encoded embeddings of the record
+// identified by the request (see inspector/http.GetRecordFromRequest). It responds with a 404 if the record can not be retrieved.
 func EmbeddingsHandler(opts *EmbeddingsHandlerOptions) (http.Handler, error) {
 
 	fn := func(rsp http.ResponseWriter, req *http.Request) {

@@ -17,6 +17,9 @@ import (
 	"github.com/sfomuseum/go-flags/multi"
 )
 
+// GetRecord implements the "record" sub-command. It parses args as command-line flags,
+// retrieves a single record by provider, depiction ID and model and writes it to STDOUT
+// as JSON. Errors are fatal.
 func GetRecord(ctx context.Context, args []string) {
 
 	var client_uri string

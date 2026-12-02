@@ -1,3 +1,5 @@
+// Package client defines the Client interface for interacting with an embeddings database, a registry for
+// client implementations and the implementations themselves (gRPC, database-backed and null).
 package client
 
 import (
@@ -10,6 +12,7 @@ import (
 	"github.com/sfomuseum/go-embeddingsdb/options"
 )
 
+// ListRecordsFilter describes a column and value pair used to filter the records returned when listing records.
 type ListRecordsFilter struct {
 	Column string
 	Value  any

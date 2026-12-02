@@ -1,3 +1,4 @@
+// Package www implements the HTML handlers for the inspector application.
 package www
 
 import (
@@ -22,6 +23,7 @@ import (
 	"github.com/sfomuseum/go-embeddingsdb/options"
 )
 
+// ListHandlerOptions defines configuration options for ListHandler.
 type ListHandlerOptions struct {
 	Client       client.Client
 	Templates    *template.Template
@@ -29,6 +31,7 @@ type ListHandlerOptions struct {
 	URIs         *inspector_http.URIs
 }
 
+// ListHandlerVars defines the variables passed to the "list" template.
 type ListHandlerVars struct {
 	Records               []*embeddingsdb.Record
 	Pagination            pagination.Results
@@ -43,6 +46,9 @@ type ListHandlerVars struct {
 	URIs                  *inspector_http.URIs
 }
 
+// ListHandler returns an http.Handler that renders the "list" template: a paginated list of records
+// which may be filtered by the "model" and "provider" query parameters. It returns an error if the
+// template is missing or the client's pagination type is unsupported.
 func ListHandler(opts *ListHandlerOptions) (http.Handler, error) {
 
 	t := opts.Templates.Lookup("list")

@@ -9,10 +9,13 @@ import (
 	"github.com/sfomuseum/go-embeddingsdb/client"
 )
 
+// SimilarHandlerOptions defines configuration options for SimilarHandler.
 type SimilarHandlerOptions struct {
 	Client client.Client
 }
 
+// SimilarHandler returns an http.Handler that writes the JSON-encoded list of records similar to the
+// record identified by the request (see inspector/http.GetSimilarRecordsFromRequest).
 func SimilarHandler(opts *SimilarHandlerOptions) (http.Handler, error) {
 
 	fn := func(rsp http.ResponseWriter, req *http.Request) {

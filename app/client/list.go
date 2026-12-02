@@ -13,6 +13,8 @@ import (
 	_ "github.com/sfomuseum/go-flags/multi"
 )
 
+// ListRecords implements the "list" sub-command. It parses args as command-line flags
+// and writes each record in the (paginated) list of records to STDOUT as JSON. Errors are fatal.
 func ListRecords(ctx context.Context, args []string) {
 
 	var client_uri string

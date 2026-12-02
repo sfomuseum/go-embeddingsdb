@@ -10,10 +10,13 @@ import (
 	"github.com/sfomuseum/go-embeddingsdb/options"
 )
 
+// ProvidersHandlerOptions defines configuration options for ProvidersHandler.
 type ProvidersHandlerOptions struct {
 	Client client.Client
 }
 
+// ProvidersHandler returns an http.Handler that writes the JSON-encoded list of providers, optionally
+// limited by the "model" query parameter.
 func ProvidersHandler(opts *ProvidersHandlerOptions) (http.Handler, error) {
 
 	fn := func(rsp http.ResponseWriter, req *http.Request) {

@@ -10,6 +10,7 @@ import (
 	"github.com/sfomuseum/go-embeddingsdb/client"
 )
 
+// SearchHandlerOptions defines configuration options for SearchHandler.
 type SearchHandlerOptions struct {
 	Client       client.Client
 	Templates    *template.Template
@@ -17,6 +18,7 @@ type SearchHandlerOptions struct {
 	URIs         *inspector_http.URIs
 }
 
+// SearchHandlerFormVars defines the variables passed to the "search" template.
 type SearchHandlerFormVars struct {
 	Models       []string
 	Providers    []string
@@ -24,6 +26,8 @@ type SearchHandlerFormVars struct {
 	URIs         *inspector_http.URIs
 }
 
+// SearchHandler returns an http.Handler that renders the "search" template (the search form), populated
+// with the available models and providers. It returns an error if the template is missing.
 func SearchHandler(opts *SearchHandlerOptions) (http.Handler, error) {
 
 	t := opts.Templates.Lookup("search")

@@ -1,3 +1,4 @@
+// Package inspector implements a minimalist web-interface for inspecting documents stored in an embeddingsdb-server instance.
 package inspector
 
 import (
@@ -22,11 +23,16 @@ import (
 	"github.com/sfomuseum/go-flags/flagset"
 )
 
+// Run runs the inspector application using the flags defined by DefaultFlagSet.
 func Run(ctx context.Context) error {
 	fs := DefaultFlagSet()
 	return RunWithFlagSet(ctx, fs)
 }
 
+// RunWithFlagSet runs the inspector application using fs. It parses fs (and INSPECTOR_-prefixed
+// environment variables), connects to the EmbeddingsDB client, registers the HTML and API handlers
+// (the search handlers only if -enable-search is set) and serves requests until the server stops or
+// the process receives an interrupt or SIGTERM signal.
 func RunWithFlagSet(ctx context.Context, fs *flag.FlagSet) error {
 
 	flagset.Parse(fs)

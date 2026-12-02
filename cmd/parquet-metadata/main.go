@@ -1,3 +1,4 @@
+// Command parquet-metadata prints JSON-encoded metadata for a Parquet file to STDOUT.
 package main
 
 import (

@@ -1,3 +1,4 @@
+// Package api implements the JSON API handlers for the inspector application.
 package api
 
 import (
@@ -21,6 +22,7 @@ import (
 	"github.com/sfomuseum/go-embeddingsdb/options"
 )
 
+// SearchHandlerOptions defines configuration options for SearchHandler.
 type SearchHandlerOptions struct {
 	Client           client.Client
 	EmbeddingsClient embeddings.Embedder[float32]
@@ -28,6 +30,10 @@ type SearchHandlerOptions struct {
 	MaxResults       int32
 }
 
+// SearchHandler returns an http.Handler, which only accepts POST requests, that generates embeddings
+// from either a text "query" or an image "upload" (as determined by the "search-by" form value; uploads
+// are limited to MaxUploadSize bytes), using the given "model", and writes the JSON-encoded list of
+// similar records. The "custom-max-distance", "max-distance" and "similar-provider" form values may be used to refine results.
 func SearchHandler(opts *SearchHandlerOptions) (http.Handler, error) {
 
 	fn := func(rsp http.ResponseWriter, req *http.Request) {

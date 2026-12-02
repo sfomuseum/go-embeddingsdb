@@ -1,3 +1,4 @@
+// Package pgp provides helper functions for loading armored OpenPGP keys for use by the signatures package.
 package pgp
 
 import (

@@ -14,6 +14,8 @@ import (
 	"github.com/sfomuseum/go-flags/multi"
 )
 
+// Providers implements the "providers" sub-command. It parses args as command-line flags
+// and writes the list of unique providers (optionally limited by model) to STDOUT as JSON. Errors are fatal.
 func Providers(ctx context.Context, args []string) {
 
 	var client_uri string

@@ -1,3 +1,4 @@
+// Command parquet-gather-stats gathers embeddingsdb statistics from one or more Parquet files and writes them to STDOUT as JSON-encoded data.
 package main
 
 import (

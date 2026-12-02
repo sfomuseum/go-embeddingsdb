@@ -1,3 +1,4 @@
+// Command client is a command-line tool for interacting with a gRPC EmbeddingsDB "service". Results are written as a JSON-encoded string to STDOUT.
 package main
 
 import (

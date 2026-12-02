@@ -1,4 +1,6 @@
 //go:build wasmjs
+
+// Command oembeddings-validate-wasm exposes the oembeddings validation function to JavaScript, as "oembeddings_validate", when compiled to WebAssembly.
 package main
 
 import (

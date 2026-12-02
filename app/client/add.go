@@ -17,6 +17,10 @@ import (
 	"github.com/sfomuseum/go-flags/multi"
 )
 
+// AddRecord implements the "add" sub-command. It parses args as command-line flags,
+// reads data (a file path, or "-" for STDIN), generates text or image embeddings for it
+// using the configured embeddings client and adds the resulting record to the
+// EmbeddingsDB client. Errors are fatal.
 func AddRecord(ctx context.Context, args []string) {
 
 	var client_uri string

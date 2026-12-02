@@ -1,3 +1,4 @@
+// Command parquet-export exports embeddingsdb records as Parquet-encoded data.
 package main
 
 import (

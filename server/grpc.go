@@ -54,7 +54,7 @@ func init() {
 	}
 }
 
-// Create a gRPC-based server for managing embeddings-related operations derived from 'uri' which is expected to take the form of:
+// NewGrpcServer returns a new gRPC-based Server for managing embeddings-related operations derived from 'uri' which is expected to take the form of:
 //
 //	grpc://{HOST}:{ADDRESS}?{QUERY_PARAMETERS}
 //

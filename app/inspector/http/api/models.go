@@ -10,10 +10,13 @@ import (
 	"github.com/sfomuseum/go-embeddingsdb/options"
 )
 
+// ModelsHandlerOptions defines configuration options for ModelsHandler.
 type ModelsHandlerOptions struct {
 	Client client.Client
 }
 
+// ModelsHandler returns an http.Handler that writes the JSON-encoded list of models, optionally
+// limited by the "provider" query parameter.
 func ModelsHandler(opts *ModelsHandlerOptions) (http.Handler, error) {
 
 	fn := func(rsp http.ResponseWriter, req *http.Request) {

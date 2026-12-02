@@ -1,9 +1,9 @@
+// Package verify implements the application for verifying the signatures of embeddingsdb records in Parquet files.
 package verify
 
 import (
 	"context"
 	"database/sql"
-	"encoding/json/v2"
 	"flag"
 	"fmt"
 	"log/slog"
@@ -20,11 +20,15 @@ import (
 	"github.com/sfomuseum/go-parquet"
 )
 
+// Run runs the verification application using the flags defined by DefaultFlagSet.
 func Run(ctx context.Context) error {
 	fs := DefaultFlagSet()
 	return RunWithFlagSet(ctx, fs)
 }
 
+// RunWithFlagSet runs the verification application using fs. For each record in the Parquet files named
+// in fs.Args() it looks up the record's signature (by hash) in the signature files and verifies it,
+// concurrently, with the configured verifier. Counts of valid, invalid, missing and errored records are logged.
 func RunWithFlagSet(ctx context.Context, fs *flag.FlagSet) error {
 
 	flagset.Parse(fs)
@@ -121,7 +125,7 @@ func RunWithFlagSet(ctx context.Context, fs *flag.FlagSet) error {
 
 		}
 
-		enc, err := json.Marshal(rec)
+		enc, err := rec.MarshalCanonical()
 
 		if err != nil {
 			atomic.AddInt64(&errors, 1)

@@ -1,3 +1,4 @@
+// Command s3vectors-add-metadata sets up the DynamoDB tables used by the S3 Vectors database and records a model and provider pair in them.
 package main
 
 import (

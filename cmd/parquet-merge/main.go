@@ -1,3 +1,4 @@
+// Command parquet-merge merges two or more go-embeddingsdb Parquet files in to a new Parquet file.
 package main
 
 import (

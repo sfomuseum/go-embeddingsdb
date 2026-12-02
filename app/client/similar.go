@@ -15,6 +15,9 @@ import (
 	_ "github.com/sfomuseum/go-flags/multi"
 )
 
+// SimilarRecordsById implements the "similar-by-id" sub-command. It parses args as command-line flags,
+// queries for records similar to the embeddings of an existing record (optionally limited by
+// provider, maximum results and maximum distance) and writes the results to STDOUT as JSON. Errors are fatal.
 func SimilarRecordsById(ctx context.Context, args []string) {
 
 	var client_uri string

@@ -10,6 +10,9 @@ import (
 	"github.com/sfomuseum/go-embeddingsdb/options"
 )
 
+// GetSimilarRecordsFromRequest retrieves the record identified by req (see GetRecordFromRequest) and
+// returns the records similar to its embeddings, excluding the record itself. If the "max-distance" form
+// value is greater than zero it is applied as the maximum distance.
 func GetSimilarRecordsFromRequest(req *net_http.Request, cl client.Client) ([]*embeddingsdb.SimilarRecord, error) {
 
 	ctx := req.Context()

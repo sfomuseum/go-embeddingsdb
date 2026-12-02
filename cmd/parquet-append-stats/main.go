@@ -1,3 +1,4 @@
+// Command parquet-append-stats appends go-embeddingsdb statistics to one or more Parquet files.
 package main
 
 import (

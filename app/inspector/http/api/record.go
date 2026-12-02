@@ -9,10 +9,13 @@ import (
 	"github.com/sfomuseum/go-embeddingsdb/client"
 )
 
+// RecordHandlerOptions defines configuration options for RecordHandler.
 type RecordHandlerOptions struct {
 	Client client.Client
 }
 
+// RecordHandler returns an http.Handler that writes the JSON-encoded record identified by the request
+// (see inspector/http.GetRecordFromRequest). It responds with a 404 if the record can not be retrieved.
 func RecordHandler(opts *RecordHandlerOptions) (http.Handler, error) {
 
 	fn := func(rsp http.ResponseWriter, req *http.Request) {
