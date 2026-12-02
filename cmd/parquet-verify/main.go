@@ -1,3 +1,4 @@
+// Command parquet-verify verifies the PGP/GPG signatures associated with one or more go-embeddingsdb Parquet files.
 package main
 
 /*

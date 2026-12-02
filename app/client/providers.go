@@ -2,7 +2,7 @@ package client
 
 import (
 	"context"
-	"encoding/json"
+	"encoding/json/v2"
 	"fmt"
 	"log"
 	"log/slog"
@@ -14,6 +14,8 @@ import (
 	"github.com/sfomuseum/go-flags/multi"
 )
 
+// Providers implements the "providers" sub-command. It parses args as command-line flags
+// and writes the list of unique providers (optionally limited by model) to STDOUT as JSON. Errors are fatal.
 func Providers(ctx context.Context, args []string) {
 
 	var client_uri string
@@ -70,6 +72,5 @@ func Providers(ctx context.Context, args []string) {
 		log.Fatalf("Failed to get models, %v", err)
 	}
 
-	enc := json.NewEncoder(os.Stdout)
-	enc.Encode(providers)
+	json.MarshalWrite(os.Stdout, providers)
 }

@@ -1,7 +1,7 @@
 package oembeddings
 
 import (
-	"encoding/json"
+	"encoding/json/v2"
 	"os"
 	"testing"
 )
@@ -29,8 +29,7 @@ func TestOEmbeddings(t *testing.T) {
 
 		var o *OEmbeddings
 
-		dec := json.NewDecoder(r)
-		err = dec.Decode(&o)
+		err = json.UnmarshalRead(r, &o)
 
 		if err != nil {
 			t.Fatalf("Failed to decode %s, %v", path, err)

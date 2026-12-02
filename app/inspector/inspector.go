@@ -1,3 +1,4 @@
+// Package inspector implements a minimalist web-interface for inspecting documents stored in an embeddingsdb-server instance.
 package inspector
 
 import (
@@ -10,8 +11,8 @@ import (
 	"os/signal"
 	"syscall"
 
-	"github.com/aaronland/go-http/v4/response"
-	"github.com/aaronland/go-http/v4/server"
+	"github.com/aaronland/go-http/v5/response"
+	"github.com/aaronland/go-http/v5/server"
 	"github.com/sfomuseum/go-embeddings"
 	inspector_http "github.com/sfomuseum/go-embeddingsdb/app/inspector/http"
 	"github.com/sfomuseum/go-embeddingsdb/app/inspector/http/api"
@@ -22,11 +23,16 @@ import (
 	"github.com/sfomuseum/go-flags/flagset"
 )
 
+// Run runs the inspector application using the flags defined by DefaultFlagSet.
 func Run(ctx context.Context) error {
 	fs := DefaultFlagSet()
 	return RunWithFlagSet(ctx, fs)
 }
 
+// RunWithFlagSet runs the inspector application using fs. It parses fs (and INSPECTOR_-prefixed
+// environment variables), connects to the EmbeddingsDB client, registers the HTML and API handlers
+// (the search handlers only if -enable-search is set) and serves requests until the server stops or
+// the process receives an interrupt or SIGTERM signal.
 func RunWithFlagSet(ctx context.Context, fs *flag.FlagSet) error {
 
 	flagset.Parse(fs)
@@ -173,6 +179,8 @@ func RunWithFlagSet(ctx context.Context, fs *flag.FlagSet) error {
 		if err != nil {
 			return fmt.Errorf("Failed to create new embeddings client, %w", err)
 		}
+
+		defer emb_cl.Close()
 
 		search_opts := &www.SearchHandlerOptions{
 			Client:       cl,

@@ -9,6 +9,7 @@ import (
 	"crypto/rsa"
 	"crypto/sha256"
 	"crypto/x509"
+	"encoding/pem"
 	"fmt"
 	"net/url"
 
@@ -32,6 +33,11 @@ func init() {
 	}
 }
 
+// NewTLSSigner creates a new Signer using a TLS (X.509) certificate and private key defined by 'uri' which is expected to take the form of:
+//
+//	tls://?certificate-uri={CERTIFICATE_URI}&key-uri={KEY_URI}
+//
+// Both URIs are resolved using the functions in the [tls] package (gocloud.dev/runtimevar URIs holding PEM-encoded data).
 func NewTLSSigner(ctx context.Context, uri string) (Signer, error) {
 
 	u, err := url.Parse(uri)
@@ -88,12 +94,24 @@ func NewTLSSignerFromPEM(ctx context.Context, cert_pem []byte, key_pem []byte) (
 	return s, nil
 }
 
+// Verifier returns a [TLSVerifier] for the signer's certificate.
 func (s *TLSSigner) Verifier(ctx context.Context) (Verifier, error) {
 	return NewTLSVerifierWithCertificate(ctx, s.cert)
 }
 
-// Sign produces a raw detached signature of the supplied data.
-// The signature algorithm is inferred from the key type.
+// PublicKey returns the PEM-encoded X.509 certificate as the public key representation.
+func (s *TLSSigner) PublicKey(ctx context.Context) ([]byte, error) {
+
+	block := &pem.Block{
+		Type:  tls.CERTIFICATE,
+		Bytes: s.cert.Raw,
+	}
+
+	return pem.EncodeToMemory(block), nil
+}
+
+// Sign produces a detached signature of the supplied data, encoded using [tls.EncodeSignature].
+// The signature algorithm is inferred from the key type (RSA PKCS#1 v1.5 or ECDSA over the SHA-256 hash of the data, or Ed25519 over the data itself).
 func (s *TLSSigner) Sign(ctx context.Context, data []byte) ([]byte, error) {
 
 	hash := sha256.Sum256(data)

@@ -15,6 +15,8 @@ var verbose bool
 var verifier_uri string
 var workers int
 
+// DefaultFlagSet returns the flag.FlagSet, with its flags bound to package-level variables,
+// used to configure the verification application.
 func DefaultFlagSet() *flag.FlagSet {
 
 	fs := flagset.NewFlagSet("verify")

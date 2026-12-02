@@ -1,3 +1,4 @@
+// Package http provides helpers shared by the inspector application's HTTP handlers.
 package http
 
 import (
@@ -5,20 +6,35 @@ import (
 	"strings"
 )
 
+// URIs defines the URL paths used by the inspector application's handlers and templates.
+// Fields suffixed "WithVars" contain {provider} and {depiction_id} wildcards for use with http.ServeMux.
 type URIs struct {
-	CSS                   string
-	JavaScript            string
-	List                  string
-	Record                string
-	RecordWithVars        string
-	Search                string
-	APIEmbeddings         string
+	// CSS is the path from which the inspector's CSS assets are served.
+	CSS string
+	// JavaScript is the path from which the inspector's JavaScript assets are served.
+	JavaScript string
+	// List is the path of the paginated list of records (the application's index page).
+	List string
+	// Record is the base path for record detail pages, used to build links to individual records.
+	Record string
+	// RecordWithVars is the record detail page path with {provider} and {depiction_id} ServeMux wildcards.
+	RecordWithVars string
+	// Search is the path of the search form page.
+	Search string
+	// APIEmbeddings is the base path for the API endpoint returning a record's embeddings.
+	APIEmbeddings string
+	// APIEmbeddingsWithVars is the embeddings API path with {provider} and {depiction_id} ServeMux wildcards.
 	APIEmbeddingsWithVars string
-	APISearch             string
-	APIModels             string
-	APIProviders          string
+	// APISearch is the path of the API endpoint that performs searches by text or image.
+	APISearch string
+	// APIModels is the path of the API endpoint listing models.
+	APIModels string
+	// APIProviders is the path of the API endpoint listing providers.
+	APIProviders string
 }
 
+// DefaultURIs returns a URIs instance with the default paths, each prepended with prefix (if not empty).
+// The prefix is normalized to have a single leading slash and no trailing slash.
 func DefaultURIs(prefix string) (*URIs, error) {
 
 	u := &URIs{

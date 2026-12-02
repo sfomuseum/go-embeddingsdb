@@ -1,3 +1,4 @@
+// Command parquet-sign generates a corresponding Parquet "signature" file with detached signatures for embeddingsdb.Record records in one or more Parquet files.
 package main
 
 import (

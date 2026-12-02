@@ -1,8 +1,9 @@
+// Package api implements the JSON API handlers for the inspector application.
 package api
 
 import (
 	"bytes"
-	"encoding/json"
+	"encoding/json/v2"
 	"image"
 	"io"
 	"net/http"
@@ -13,21 +14,30 @@ import (
 	_ "image/jpeg"
 	_ "image/png"
 
-	"github.com/aaronland/go-http/v4/sanitize"
-	"github.com/aaronland/go-http/v4/slog"
+	"github.com/aaronland/go-http/v5/sanitize"
+	"github.com/aaronland/go-http/v5/slog"
 	"github.com/sfomuseum/go-embeddings"
 	"github.com/sfomuseum/go-embeddingsdb"
 	"github.com/sfomuseum/go-embeddingsdb/client"
 	"github.com/sfomuseum/go-embeddingsdb/options"
 )
 
+// SearchHandlerOptions defines configuration options for SearchHandler.
 type SearchHandlerOptions struct {
-	Client           client.Client
+	// Client is the embeddingsdb client used to list models and query for similar records.
+	Client client.Client
+	// EmbeddingsClient is the embedder used to generate text or image embeddings for the search query.
 	EmbeddingsClient embeddings.Embedder[float32]
-	MaxUploadSize    int64
-	MaxResults       int32
+	// MaxUploadSize is the maximum size, in bytes, of a request body (including image uploads) that will be accepted.
+	MaxUploadSize int64
+	// MaxResults is the maximum number of similar records to return for a search.
+	MaxResults int32
 }
 
+// SearchHandler returns an http.Handler, which only accepts POST requests, that generates embeddings
+// from either a text "query" or an image "upload" (as determined by the "search-by" form value; uploads
+// are limited to MaxUploadSize bytes), using the given "model", and writes the JSON-encoded list of
+// similar records. The "custom-max-distance", "max-distance" and "similar-provider" form values may be used to refine results.
 func SearchHandler(opts *SearchHandlerOptions) (http.Handler, error) {
 
 	fn := func(rsp http.ResponseWriter, req *http.Request) {
@@ -157,7 +167,7 @@ func SearchHandler(opts *SearchHandlerOptions) (http.Handler, error) {
 
 			if err != nil {
 				logger.Error("Failed to parse upload as image", "error", err)
-				http.Error(rsp, "Internal server error", http.StatusInternalServerError)
+				http.Error(rsp, "Internal server error", http.StatusUnsupportedMediaType)
 				return
 			}
 
@@ -184,7 +194,7 @@ func SearchHandler(opts *SearchHandlerOptions) (http.Handler, error) {
 			similar_embeddings = emb_rsp.Embeddings()
 
 		default:
-			logger.Error("Unsupported search by type", "error", err)
+			logger.Error("Unsupported search by type")
 			http.Error(rsp, "Bad request", http.StatusBadRequest)
 			return
 
@@ -259,8 +269,7 @@ func SearchHandler(opts *SearchHandlerOptions) (http.Handler, error) {
 
 		rsp.Header().Set("Content-type", "application/json")
 
-		enc := json.NewEncoder(rsp)
-		err = enc.Encode(similar)
+		err = json.MarshalWrite(rsp, similar)
 
 		if err != nil {
 			logger.Error("Failed to encode similar records", "error", err)

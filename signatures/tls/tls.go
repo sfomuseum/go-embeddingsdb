@@ -1,3 +1,5 @@
+// Package tls provides helper functions for loading PEM-encoded X.509 certificates and private keys,
+// and for encoding and decoding signatures, for use by the signatures package.
 package tls
 
 import (

@@ -4,12 +4,14 @@ import (
 	"fmt"
 	net_http "net/http"
 
-	"github.com/aaronland/go-http/v4/sanitize"
-	"github.com/aaronland/go-http/v4/slog"
+	"github.com/aaronland/go-http/v5/sanitize"
+	"github.com/aaronland/go-http/v5/slog"
 	"github.com/sfomuseum/go-embeddingsdb"
 	"github.com/sfomuseum/go-embeddingsdb/client"
 )
 
+// GetRecordFromRequest retrieves the record identified by the "provider" and "depiction_id" path values
+// and the "model" query parameter of req. It returns an error if any are missing or the record can not be retrieved.
 func GetRecordFromRequest(req *net_http.Request, cl client.Client) (*embeddingsdb.Record, error) {
 
 	ctx := req.Context()

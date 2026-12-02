@@ -2,7 +2,7 @@ package client
 
 import (
 	"context"
-	"encoding/json"
+	"encoding/json/v2"
 	"fmt"
 	"log"
 	"log/slog"
@@ -14,6 +14,8 @@ import (
 	"github.com/sfomuseum/go-flags/multi"
 )
 
+// Models implements the "models" sub-command. It parses args as command-line flags
+// and writes the list of unique models (optionally limited by provider) to STDOUT as JSON. Errors are fatal.
 func Models(ctx context.Context, args []string) {
 
 	var client_uri string
@@ -72,6 +74,5 @@ func Models(ctx context.Context, args []string) {
 		log.Fatalf("Failed to get models, %v", err)
 	}
 
-	enc := json.NewEncoder(os.Stdout)
-	enc.Encode(models)
+	json.MarshalWrite(os.Stdout, models)
 }

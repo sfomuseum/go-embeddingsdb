@@ -1,3 +1,4 @@
+// Command server starts a network-based server for managing embeddings.
 package main
 
 import (

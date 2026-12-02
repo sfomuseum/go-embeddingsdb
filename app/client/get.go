@@ -2,7 +2,7 @@ package client
 
 import (
 	"context"
-	"encoding/json"
+	"encoding/json/v2"
 	"fmt"
 	"log"
 	"log/slog"
@@ -17,6 +17,9 @@ import (
 	"github.com/sfomuseum/go-flags/multi"
 )
 
+// GetRecord implements the "record" sub-command. It parses args as command-line flags,
+// retrieves a single record by provider, depiction ID and model and writes it to STDOUT
+// as JSON. Errors are fatal.
 func GetRecord(ctx context.Context, args []string) {
 
 	var client_uri string
@@ -92,6 +95,5 @@ func GetRecord(ctx context.Context, args []string) {
 		log.Fatalf("Failed to get record, %v", err)
 	}
 
-	enc := json.NewEncoder(os.Stdout)
-	enc.Encode(rsp)
+	json.MarshalWrite(os.Stdout, rsp)
 }

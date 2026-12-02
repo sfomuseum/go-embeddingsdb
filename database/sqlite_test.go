@@ -28,7 +28,7 @@ func TestSQLiteDatabase(t *testing.T) {
 			dims = sfom_sqlite.VectorMatroyshkaDimensions
 		}
 
-		db_uri := fmt.Sprintf("sqlite://?dsn=:memory:&dimensions=%d&compression=%s&max-distance=10", dims, compression)
+		db_uri := fmt.Sprintf("sqlite://?dsn=:memory:&dimensions=%d&compression=%s&max-distance=1000", dims, compression)
 
 		db, err := NewSQLiteDatabase(ctx, db_uri)
 

@@ -1,19 +1,23 @@
 package api
 
 import (
-	"encoding/json"
+	"encoding/json/v2"
 	"net/http"
 
-	"github.com/aaronland/go-http/v4/sanitize"
-	"github.com/aaronland/go-http/v4/slog"
+	"github.com/aaronland/go-http/v5/sanitize"
+	"github.com/aaronland/go-http/v5/slog"
 	"github.com/sfomuseum/go-embeddingsdb/client"
 	"github.com/sfomuseum/go-embeddingsdb/options"
 )
 
+// ProvidersHandlerOptions defines configuration options for ProvidersHandler.
 type ProvidersHandlerOptions struct {
+	// Client is the embeddingsdb client used to list the providers in the database.
 	Client client.Client
 }
 
+// ProvidersHandler returns an http.Handler that writes the JSON-encoded list of providers, optionally
+// limited by the "model" query parameter.
 func ProvidersHandler(opts *ProvidersHandlerOptions) (http.Handler, error) {
 
 	fn := func(rsp http.ResponseWriter, req *http.Request) {
@@ -45,8 +49,7 @@ func ProvidersHandler(opts *ProvidersHandlerOptions) (http.Handler, error) {
 
 		rsp.Header().Set("Content-type", "application/json")
 
-		enc := json.NewEncoder(rsp)
-		err = enc.Encode(providers)
+		err = json.MarshalWrite(rsp, providers)
 
 		if err != nil {
 			logger.Error("Failed to encode providers", "error", err)

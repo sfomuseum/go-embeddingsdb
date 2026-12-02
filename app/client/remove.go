@@ -14,6 +14,8 @@ import (
 	_ "github.com/sfomuseum/go-flags/multi"
 )
 
+// RemoveRecord implements the "remove" sub-command. It parses args as command-line flags
+// and removes the record matching the provider, depiction ID and model. Errors are fatal.
 func RemoveRecord(ctx context.Context, args []string) {
 
 	var client_uri string

@@ -1,7 +1,8 @@
+// Command parquet-metadata prints JSON-encoded metadata for a Parquet file to STDOUT.
 package main
 
 import (
-	"encoding/json"
+	"encoding/json/v2"
 	"fmt"
 	"log"
 	"log/slog"
@@ -74,8 +75,7 @@ func main() {
 		meta = m
 	}
 
-	enc := json.NewEncoder(os.Stdout)
-	err = enc.Encode(meta)
+	err = json.MarshalWrite(os.Stdout, meta)
 
 	if err != nil {
 		log.Fatalf("Failed to encode metadata, %v", err)

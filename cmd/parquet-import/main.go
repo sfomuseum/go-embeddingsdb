@@ -1,3 +1,4 @@
+// Command parquet-import imports Parquet-encoded embeddingsdb records from one or more files and adds them to an embeddingsdb instance.
 package main
 
 import (

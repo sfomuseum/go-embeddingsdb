@@ -15,6 +15,8 @@ var embed_public_key bool
 var verify bool
 var verbose bool
 
+// DefaultFlagSet returns the flag.FlagSet, with its flags bound to package-level variables,
+// used to configure the signing application.
 func DefaultFlagSet() *flag.FlagSet {
 
 	fs := flagset.NewFlagSet("sign")

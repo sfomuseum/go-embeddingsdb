@@ -1,8 +1,9 @@
+// Command parquet-gather-stats gathers embeddingsdb statistics from one or more Parquet files and writes them to STDOUT as JSON-encoded data.
 package main
 
 import (
 	"context"
-	"encoding/json"
+	"encoding/json/v2"
 	"fmt"
 	"log"
 	"log/slog"
@@ -43,8 +44,7 @@ func main() {
 		log.Fatalf("Failed to merge files, %v", err)
 	}
 
-	enc := json.NewEncoder(os.Stdout)
-	err = enc.Encode(stats)
+	err = json.MarshalWrite(os.Stdout, stats)
 
 	if err != nil {
 		log.Fatalf("Failed to encode statistics, %v", err)

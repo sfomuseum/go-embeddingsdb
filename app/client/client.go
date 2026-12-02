@@ -1,3 +1,4 @@
+// Package client implements the command-line tool for interacting with a gRPC EmbeddingsDB "service".
 package client
 
 import (
@@ -25,6 +26,9 @@ func usage() {
 	os.Exit(1)
 }
 
+// Run dispatches the sub-command named by os.Args[1] (add, record, remove,
+// similar-by-id, list, models or providers) passing it the remaining arguments.
+// Missing or unsupported commands print usage information and exit the process.
 func Run(ctx context.Context) error {
 
 	args := os.Args

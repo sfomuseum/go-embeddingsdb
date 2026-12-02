@@ -1,8 +1,8 @@
+// Package sign implements the application for generating Parquet "signature" files for embeddingsdb records.
 package sign
 
 import (
 	"context"
-	"encoding/json"
 	"flag"
 	"fmt"
 	"log/slog"
@@ -20,11 +20,15 @@ import (
 	"github.com/sfomuseum/go-parquet"
 )
 
+// Run runs the signing application using the flags defined by DefaultFlagSet.
 func Run(ctx context.Context) error {
 	fs := DefaultFlagSet()
 	return RunWithFlagSet(ctx, fs)
 }
 
+// RunWithFlagSet runs the signing application using fs. For each Parquet file named in fs.Args() it signs
+// the canonical encoding of every record with the configured signer (optionally verifying the signature)
+// and writes "{name}-signatures.parquet" and "{name}-signatures.pub" (the public key) to the target bucket.
 func RunWithFlagSet(ctx context.Context, fs *flag.FlagSet) error {
 
 	flagset.Parse(fs)
@@ -133,7 +137,7 @@ func RunWithFlagSet(ctx context.Context, fs *flag.FlagSet) error {
 
 			atomic.AddInt64(&count, 1)
 
-			data, err := json.Marshal(rec)
+			data, err := rec.MarshalCanonical()
 
 			if err != nil {
 				atomic.AddInt64(&errors, 1)

@@ -1,19 +1,23 @@
 package api
 
 import (
-	"encoding/json"
+	"encoding/json/v2"
 	"net/http"
 
-	"github.com/aaronland/go-http/v4/sanitize"
-	"github.com/aaronland/go-http/v4/slog"
+	"github.com/aaronland/go-http/v5/sanitize"
+	"github.com/aaronland/go-http/v5/slog"
 	"github.com/sfomuseum/go-embeddingsdb/client"
 	"github.com/sfomuseum/go-embeddingsdb/options"
 )
 
+// ModelsHandlerOptions defines configuration options for ModelsHandler.
 type ModelsHandlerOptions struct {
+	// Client is the embeddingsdb client used to list the models in the database.
 	Client client.Client
 }
 
+// ModelsHandler returns an http.Handler that writes the JSON-encoded list of models, optionally
+// limited by the "provider" query parameter.
 func ModelsHandler(opts *ModelsHandlerOptions) (http.Handler, error) {
 
 	fn := func(rsp http.ResponseWriter, req *http.Request) {
@@ -45,8 +49,7 @@ func ModelsHandler(opts *ModelsHandlerOptions) (http.Handler, error) {
 
 		rsp.Header().Set("Content-type", "application/json")
 
-		enc := json.NewEncoder(rsp)
-		err = enc.Encode(models)
+		err = json.MarshalWrite(rsp, models)
 
 		if err != nil {
 			logger.Error("Failed to encode models", "error", err)
