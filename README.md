@@ -2,6 +2,10 @@
 
 An opinionated Go package for storing, indexing and querying vector embeddings.
 
+## Documentation
+
+[![Go Reference](https://pkg.go.dev/badge/github.com/sfomuseum/go-embeddingsdb.svg)](https://pkg.go.dev/github.com/sfomuseum/go-embeddingsdb)
+
 ## Motivation
 
 There are many vector databases or databases with support for managing vector embeddings. This is not another one. This is, instead, an opinionated Go package for storing, indexing and querying vector embeddings independent of the underlying database using a common interface. Currently efforts are focused on the DuckDB-backed database (using the VSS extension) and a gRPC client/server implementation. The code, as writen, should make it easy enough to support other implementations but those have not been written yet.
