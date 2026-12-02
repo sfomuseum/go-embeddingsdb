@@ -14,8 +14,10 @@ import (
 
 // ListRecordsFilter describes a column and value pair used to filter the records returned when listing records.
 type ListRecordsFilter struct {
+	// Column is the name of the record column to filter on (for example "provider" or "model").
 	Column string
-	Value  any
+	// Value is the value that Column must equal for a record to be included.
+	Value any
 	// Operator
 }
 

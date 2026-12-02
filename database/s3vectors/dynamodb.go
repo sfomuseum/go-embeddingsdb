@@ -37,11 +37,16 @@ const DynamoDBTableNameMetadata string = "s3vectors_metadata"
 // DynamoDBRecord represents a minimal record stored in DynamoDB.
 // The primary key is the concatenated provider|model|depiction_id.
 type DynamoDBRecord struct {
-	Key         string
-	Provider    string
-	Model       string
+	// Key is the table's primary key, stored in the "Key" attribute: the record's provider, model and depiction ID combined.
+	Key string
+	// Provider is the record's provider, stored in the "Provider" attribute and used to query by provider.
+	Provider string
+	// Model is the record's model, stored in the "Model" attribute and used to query by model.
+	Model string
+	// DepictionId is the record's depiction ID, stored in the "DepictionId" attribute.
 	DepictionId string
-	Dimensions  int
+	// Dimensions is the number of dimensions of the record's embeddings, stored in the "Dimensions" attribute.
+	Dimensions int
 }
 
 // DynamoDBClient wraps basic add and remove operations the DynamoDB table

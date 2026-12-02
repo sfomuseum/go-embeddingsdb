@@ -26,6 +26,7 @@ func (r *GetRecordRequest) Key() string {
 
 // GetRecordResponse is a struct containing the record returned for a [GetRecordRequest].
 type GetRecordResponse struct {
+	// Record is the record matching the request.
 	Record *Record `json:"record"`
 }
 
@@ -67,6 +68,7 @@ type SimilarRecordsRequest struct {
 
 // SimilarRecordResponse is a struct containing the records returned for a similarity query.
 type SimilarRecordResponse struct {
+	// Records are the records similar to the query, each with its distance from the query embeddings.
 	Records []*SimilarRecord `json:"records"`
 }
 

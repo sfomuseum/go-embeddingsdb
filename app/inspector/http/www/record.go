@@ -16,23 +16,36 @@ import (
 
 // RecordHandlerOptions defines configuration options for RecordHandler.
 type RecordHandlerOptions struct {
-	Client       client.Client
-	Templates    *template.Template
-	MaxResults   int32
+	// Client is the embeddingsdb client used to retrieve the record, models, providers and similar records.
+	Client client.Client
+	// Templates is the set of HTML templates; it must contain a "record" template.
+	Templates *template.Template
+	// MaxResults is the maximum number of similar records to retrieve and display.
+	MaxResults int32
+	// EnableSearch indicates whether links to the search form are shown in the rendered page.
 	EnableSearch bool
-	URIs         *inspector_http.URIs
+	// URIs defines the URL paths used when building links in the rendered page.
+	URIs *inspector_http.URIs
 }
 
 // RecordHandlerVars defines the variables passed to the "record" template.
 type RecordHandlerVars struct {
-	Record          *embeddingsdb.Record
-	Similar         []*embeddingsdb.SimilarRecord
-	Models          []string
-	Providers       []string
+	// Record is the record being displayed.
+	Record *embeddingsdb.Record
+	// Similar is the list of records similar to Record, with their distances.
+	Similar []*embeddingsdb.SimilarRecord
+	// Models is the list of models available for the similar records query.
+	Models []string
+	// Providers is the list of providers that the similar records may be restricted to.
+	Providers []string
+	// SimilarProvider is the provider the similar records are restricted to, or empty for any provider.
 	SimilarProvider string
-	MaxDistance     float32
-	EnableSearch    bool
-	URIs            *inspector_http.URIs
+	// MaxDistance is the custom maximum distance applied to the similar records query, or 0 if none was set.
+	MaxDistance float32
+	// EnableSearch indicates whether links to the search form are shown.
+	EnableSearch bool
+	// URIs defines the URL paths used to build links in the template.
+	URIs *inspector_http.URIs
 }
 
 // RecordHandler returns an http.Handler that renders the "record" template for the record identified

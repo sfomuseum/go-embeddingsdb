@@ -11,6 +11,7 @@ import (
 
 // EmbeddingsHandlerOptions defines configuration options for EmbeddingsHandler.
 type EmbeddingsHandlerOptions struct {
+	// Client is the embeddingsdb client used to retrieve the record whose embeddings are written.
 	Client client.Client
 }
 

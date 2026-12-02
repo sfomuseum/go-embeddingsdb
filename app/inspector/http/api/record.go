@@ -11,6 +11,7 @@ import (
 
 // RecordHandlerOptions defines configuration options for RecordHandler.
 type RecordHandlerOptions struct {
+	// Client is the embeddingsdb client used to retrieve the requested record.
 	Client client.Client
 }
 

@@ -27,8 +27,10 @@ type SQLiteVec0Table struct {
 
 // SQLiteVec0TableSchemaVars defines the variables passed to the vec0 table schema templates.
 type SQLiteVec0TableSchemaVars struct {
+	// Dimensions is the number of dimensions of the embeddings stored in the vec0 table.
 	Dimensions int
-	TableName  string
+	// TableName is the name of the vec0 virtual table to create.
+	TableName string
 }
 
 // NewSQLiteVec0Table returns a new [SQLiteVec0Table] named "vec" configured by 'uri'. Supported query parameters are

@@ -25,25 +25,40 @@ import (
 
 // ListHandlerOptions defines configuration options for ListHandler.
 type ListHandlerOptions struct {
-	Client       client.Client
-	Templates    *template.Template
+	// Client is the embeddingsdb client used to list records, models and providers.
+	Client client.Client
+	// Templates is the set of HTML templates; it must contain a "list" template.
+	Templates *template.Template
+	// EnableSearch indicates whether links to the search form are shown in the rendered pages.
 	EnableSearch bool
-	URIs         *inspector_http.URIs
+	// URIs defines the URL paths used when building links in the rendered pages.
+	URIs *inspector_http.URIs
 }
 
 // ListHandlerVars defines the variables passed to the "list" template.
 type ListHandlerVars struct {
-	Records               []*embeddingsdb.Record
-	Pagination            pagination.Results
-	PaginationType        string
-	PaginationNextURL     string
+	// Records is the current page of records to list.
+	Records []*embeddingsdb.Record
+	// Pagination is the pagination result for the current page (next, previous, page and total counts).
+	Pagination pagination.Results
+	// PaginationType is the name of the client's pagination type ("countable" or "cursor"), used to pick the pager markup.
+	PaginationType string
+	// PaginationNextURL is the URL of the next page of results, or empty if there is none.
+	PaginationNextURL string
+	// PaginationPreviousURL is the URL of the previous page of results, or empty if there is none.
 	PaginationPreviousURL string
-	Models                []string
-	Providers             []string
-	CurrentModel          string
-	CurrentProvider       string
-	EnableSearch          bool
-	URIs                  *inspector_http.URIs
+	// Models is the list of models available to filter by.
+	Models []string
+	// Providers is the list of providers available to filter by.
+	Providers []string
+	// CurrentModel is the model the list is currently filtered by, or empty if unfiltered.
+	CurrentModel string
+	// CurrentProvider is the provider the list is currently filtered by, or empty if unfiltered.
+	CurrentProvider string
+	// EnableSearch indicates whether links to the search form are shown.
+	EnableSearch bool
+	// URIs defines the URL paths used to build links in the template.
+	URIs *inspector_http.URIs
 }
 
 // ListHandler returns an http.Handler that renders the "list" template: a paginated list of records

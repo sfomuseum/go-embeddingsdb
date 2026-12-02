@@ -12,6 +12,7 @@ import (
 
 // ModelsHandlerOptions defines configuration options for ModelsHandler.
 type ModelsHandlerOptions struct {
+	// Client is the embeddingsdb client used to list the models in the database.
 	Client client.Client
 }
 

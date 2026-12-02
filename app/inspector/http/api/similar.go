@@ -11,6 +11,7 @@ import (
 
 // SimilarHandlerOptions defines configuration options for SimilarHandler.
 type SimilarHandlerOptions struct {
+	// Client is the embeddingsdb client used to query for records similar to the requested record.
 	Client client.Client
 }
 

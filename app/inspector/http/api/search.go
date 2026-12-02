@@ -24,10 +24,14 @@ import (
 
 // SearchHandlerOptions defines configuration options for SearchHandler.
 type SearchHandlerOptions struct {
-	Client           client.Client
+	// Client is the embeddingsdb client used to list models and query for similar records.
+	Client client.Client
+	// EmbeddingsClient is the embedder used to generate text or image embeddings for the search query.
 	EmbeddingsClient embeddings.Embedder[float32]
-	MaxUploadSize    int64
-	MaxResults       int32
+	// MaxUploadSize is the maximum size, in bytes, of a request body (including image uploads) that will be accepted.
+	MaxUploadSize int64
+	// MaxResults is the maximum number of similar records to return for a search.
+	MaxResults int32
 }
 
 // SearchHandler returns an http.Handler, which only accepts POST requests, that generates embeddings

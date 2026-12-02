@@ -19,6 +19,7 @@ type SQLiteRecordsTable struct {
 
 // SQLiteRecordsTableSchemaVars defines the variables passed to the "sqlite_records" schema template.
 type SQLiteRecordsTableSchemaVars struct {
+	// TableName is the name of the table to create.
 	TableName string
 }
 

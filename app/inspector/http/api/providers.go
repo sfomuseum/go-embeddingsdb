@@ -12,6 +12,7 @@ import (
 
 // ProvidersHandlerOptions defines configuration options for ProvidersHandler.
 type ProvidersHandlerOptions struct {
+	// Client is the embeddingsdb client used to list the providers in the database.
 	Client client.Client
 }
 
